@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Food — Snacks • Fruits • Jus Naturels</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Fredoka"', 'cursive', 'sans-serif'],
+                        sans: ['"Nunito"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#27ae60',
+                            greenBright: '#4cd137',
+                            purple: '#8e44ad',
+                            purpleLight: '#a55eea',
+                            yellow: '#f1c40f',
+                            yellowWarm: '#fed330',
+                            wood: '#d3a15c',
+                            woodDark: '#a87938',
+                            woodBorder: '#6e4716',
+                        }
+                    },
+                    boxShadow: {
+                        'cartoon': '0 6px 0 #1e272e',
+                        'cartoon-sm': '0 4px 0 #1e272e',
+                        'wood': '0 8px 0 #6e4716',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textures et effets dessinés à la main fidèles à l'affiche */
+        body {
+            background-color: #fdfdfd;
+            background-image: radial-gradient(#e5e7eb 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+            color: #1e272e;
+            overflow-x: hidden;
+        }
+
+        .text-outline-dark {
+            -webkit-text-stroke: 2px #1e272e;
+            paint-order: stroke fill;
+            text-shadow: 0 4px 0 #1e272e;
+        }
+
+        .text-outline-sm {
+            -webkit-text-stroke: 1.5px #1e272e;
+            paint-order: stroke fill;
+            text-shadow: 0 2px 0 #1e272e;
+        }
+
+        .wood-plank {
+            background: repeating-linear-gradient(
+                0deg,
+                #d3a15c,
+                #d3a15c 18px,
+                #c59049 18px,
+                #c59049 20px
+            );
+            border: 3px solid #5c3a10;
+            box-shadow: 0 6px 0 #5c3a10;
+        }
+
+        .wood-crate {
+            background: linear-gradient(180deg, #deb06d 0%, #c8934b 100%);
+            border: 4px solid #5c3a10;
+            box-shadow: 0 10px 0 #5c3a10, inset 0 4px 0 rgba(255,255,255,0.35);
+            position: relative;
+        }
+
+        .wood-slat {
+            background: linear-gradient(180deg, #d7a55e 0%, #bd873e 100%);
+            border-top: 3px solid #5c3a10;
+            border-bottom: 3px solid #5c3a10;
+        }
+
+        .cartoon-card {
+            border: 3px solid #1e272e;
+            box-shadow: 0 6px 0 #1e272e;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .cartoon-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #1e272e;
+        }
+
+        .cartoon-btn {
+            border: 3px solid #1e272e;
+            box-shadow: 0 4px 0 #1e272e;
+            transition: all 0.12s ease;
+        }
+
+        .cartoon-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #1e272e;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-yellow selection:text-gray-900">
+
+    <!-- Toast Notification Container (Remplace alert) -->
+    <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-11/12 max-w-md"></div>
+
+    <!-- ================= HEADER / NAVIGATION ================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo Good Food avec la couronne jaune sur le G -->
+            <a href="#accueil" class="flex items-center gap-1 group focus:outline-none">
+                <div class="relative flex items-baseline font-display font-bold text-3xl sm:text-4xl tracking-tight select-none">
+                    <!-- Couronne SVG sur le G -->
+                    <svg class="w-7 h-7 sm:w-8 sm:h-8 text-brand-yellow absolute -top-5 -left-2 -rotate-12 group-hover:rotate-0 transition-transform" viewBox="0 0 36 28" fill="none">
+                        <path d="M3 24L1 6L11 14L18 3L25 14L35 6L33 24H3Z" fill="#f1c40f" stroke="#1e272e" stroke-width="2.5" stroke-linejoin="round"/>
+                        <circle cx="1" cy="5" r="2" fill="#f1c40f" stroke="#1e272e" stroke-width="1.5"/>
+                        <circle cx="18" cy="2.5" r="2" fill="#f1c40f" stroke="#1e272e" stroke-width="1.5"/>
+                        <circle cx="35" cy="5" r="2" fill="#f1c40f" stroke="#1e272e" stroke-width="1.5"/>
+                    </svg>
+                    <span class="text-brand-greenBright text-outline-sm">Good</span>
+                    <span class="text-brand-purple text-outline-sm ml-1.5">Food</span>
+                </div>
+            </a>
+
+            <!-- Navigation Desktop -->
+            <nav class="hidden md:flex items-center gap-6 font-display font-semibold text-lg">
+                <a href="#accueil" class="hover:text-brand-green transition-colors">Accueil</a>
+                <a href="#snack-box" class="px-3 py-1 rounded-full bg-brand-yellow/30 border-2 border-gray-900 hover:bg-brand-yellow transition-colors flex items-center gap-1.5">
+                    <span>📦 Le Grand Snack Box</span>
+                </a>
+                <a href="#menu-carte" class="hover:text-brand-purple transition-colors">Menu & Tarifs</a>
+                <a href="#menu-fruits" class="hover:text-brand-green transition-colors">Fruits au kg</a>
+            </nav>
+
+            <!-- Actions: Bouton Panier + Menu Mobile -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCart(true)" class="cartoon-btn bg-brand-greenBright hover:bg-brand-green text-gray-900 font-display font-bold px-4 py-2 rounded-2xl flex items-center gap-2 text-base sm:text-lg cursor-pointer">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span class="hidden sm:inline">Panier</span>
+                    <span id="cart-badge" class="bg-brand-purple text-white text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full border-2 border-gray-900">0</span>
+                </button>
+
+                <!-- Bouton Menu Mobile -->
+                <button onclick="toggleMobileMenu()" class="md:hidden cartoon-btn bg-brand-yellow p-2.5 rounded-xl" aria-label="Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t-3 border-gray-900 px-4 py-4 space-y-3 font-display font-semibold text-lg">
+            <a href="#accueil" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-gray-100">🏠 Accueil</a>
+            <a href="#snack-box" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl bg-brand-yellow/40 border-2 border-gray-900">📦 Le Grand Snack Box (3 000 FCFA)</a>
+            <a href="#menu-carte" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-gray-100">🍟 Snacks & Jus Naturels</a>
+            <a href="#menu-fruits" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-gray-100">🍎 Fruits frais (1 000 FCFA/kg)</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="accueil" class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 overflow-hidden">
+        <!-- Étoiles et éclaboussures décoratives façon affiche -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <!-- Étoiles flottantes -->
+            <span class="hidden sm:inline-block absolute top-0 left-10 text-3xl animate-float">⭐</span>
+            <span class="hidden sm:inline-block absolute top-6 right-16 text-3xl animate-float" style="animation-delay: 0.8s;">✨</span>
+            <span class="hidden md:inline-block absolute bottom-4 left-1/4 text-2xl animate-float" style="animation-delay: 1.4s;">🍓</span>
+            <span class="hidden md:inline-block absolute bottom-8 right-1/4 text-2xl animate-float" style="animation-delay: 0.4s;">🍊</span>
+
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Grand Titre avec Couronne -->
+                <div class="inline-block relative mb-3">
+                    <svg class="w-12 h-12 sm:w-16 sm:h-16 text-brand-yellow absolute -top-9 -left-4 sm:-top-12 sm:-left-6 -rotate-12" viewBox="0 0 36 28" fill="none">
+                        <path d="M3 24L1 6L11 14L18 3L25 14L35 6L33 24H3Z" fill="#f1c40f" stroke="#1e272e" stroke-width="2.5" stroke-linejoin="round"/>
+                    </svg>
+                    <h1 class="font-display font-bold text-6xl sm:text-7xl md:text-8xl tracking-tight leading-none">
+                        <span class="text-brand-greenBright text-outline-dark">Good</span>
+                        <span class="text-brand-purple text-outline-dark ml-2">Food</span>
+                    </h1>
+                </div>
+
+                <!-- Ruban Jaune incurvé -->
+                <div class="my-5 flex justify-center">
+                    <div class="bg-brand-yellow border-4 border-gray-900 rounded-full px-6 sm:px-10 py-2.5 sm:py-3 shadow-cartoon -rotate-1">
+                        <p class="font-display font-bold text-xl sm:text-2xl md:text-3xl text-gray-900 tracking-wide">
+                            Snacks • Fruits • Jus Naturels
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slogan en ruban vert -->
+                <div class="mt-4 mb-8 flex justify-center">
+                    <div class="bg-brand-greenBright border-3 border-gray-900 rounded-2xl px-6 py-2 shadow-cartoon-sm rotate-1">
+                        <p class="font-display font-bold text-lg sm:text-2xl text-gray-900">
+                            🌿 « Le bon goût de la nature ! » 🌿
+                        </p>
+                    </div>
+                </div>
+
+                <p class="text-gray-700 font-semibold text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+                    Craquez pour nos jus de fruits fraîchement pressés, vos snacks préférés et notre célèbre <strong class="text-brand-purple font-extrabold">Grand Snack Box</strong> gourmand à composer selon vos envies !
+                </p>
+
+                <!-- Boutons d'action -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#snack-box" class="w-full sm:w-auto cartoon-btn bg-brand-yellow hover:bg-brand-yellowWarm text-gray-900 font-display font-bold text-lg sm:text-xl px-8 py-4 rounded-2xl flex items-center justify-center gap-2">
+                        <span>📦 Composer ma Snack Box (3 000 FCFA)</span>
+                    </a>
+                    <a href="#menu-carte" class="w-full sm:w-auto cartoon-btn bg-white hover:bg-gray-50 text-gray-900 font-display font-bold text-lg sm:text-xl px-8 py-4 rounded-2xl flex items-center justify-center gap-2">
+                        <span>🍟 Explorer la carte</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= LE GRAND SNACK BOX (OFFRE PHARE 3 000 FCFA) ================= -->
+    <section id="snack-box" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <!-- En-tête de section -->
+            <div class="text-center mb-10">
+                <span class="inline-block bg-brand-purple text-white font-display font-bold text-sm sm:text-base px-4 py-1.5 rounded-full border-3 border-gray-900 shadow-cartoon-sm mb-3">
+                    ⭐ OFFRE SPÉCIALE BEST-SELLER ⭐
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-gray-900">
+                    Composez votre <span class="text-brand-green text-outline-sm">Grand Snack Box</span>
+                </h2>
+                <p class="text-gray-600 font-bold text-base sm:text-lg mt-2">
+                    1 Paquet de Chips + 1 Boisson ou Jus naturel + Fruits frais + Bonbons Haribo inclus !
+                </p>
+            </div>
+
+            <!-- Caisse en bois interactive -->
+            <div class="wood-crate rounded-3xl p-5 sm:p-8 lg:p-10">
+                <!-- Bandeau Ardoise & Prix -->
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-6 mb-6 border-b-4 border-[#5c3a10]">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-gray-900 text-white px-4 py-2 rounded-2xl border-2 border-amber-200 shadow-md -rotate-1">
+                            <span class="font-display font-bold text-brand-yellow text-lg sm:text-xl block">MENU BOX : 3 000 FCFA</span>
+                            <span class="text-xs sm:text-sm text-gray-200 font-semibold">1 Chips + 1 Boisson + Fruits + Haribo</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="font-display font-bold text-2xl sm:text-3xl text-[#3b2205] tracking-wider uppercase">
+                            LE GRAND SNACK BOX
+                        </span>
+                        <span class="bg-red-600 text-white font-display font-extrabold text-xl sm:text-2xl px-4 py-1.5 rounded-2xl border-3 border-gray-900 shadow-cartoon-sm rotate-2 whitespace-nowrap">
+                            3 000 FCFA
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Configurateur en 3 colonnes -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- ÉTAPE 1 : Choisir 1 Chips -->
+                    <div class="bg-white/95 rounded-2xl p-5 border-3 border-gray-900 shadow-cartoon-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-xl text-gray-900 flex items-center gap-2">
+                                <span class="bg-brand-yellow w-8 h-8 rounded-full border-2 border-gray-900 flex items-center justify-center text-base">1</span>
+                                Choisissez vos Chips
+                            </h3>
+                            <span class="text-xs font-extrabold uppercase bg-green-100 text-brand-green px-2.5 py-1 rounded-full border border-brand-green">Inclus</span>
+                        </div>
+                        <div class="space-y-3" id="box-snack-options">
+                            <label class="flex items-center justify-between p-3.5 rounded-xl border-2 border-gray-900 cursor-pointer bg-brand-yellow/25 transition-all hover:bg-brand-yellow/40">
+                                <div class="flex items-center gap-3">
+                                    <input type="radio" name="box_snack" value="Chips Lay's" checked onchange="updateBoxPreview()" class="w-5 h-5 accent-brand-green">
+                                    <span class="text-2xl">🥔</span>
+                                    <span class="font-bold text-gray-900">Chips Lay's</span>
+                                </div>
+                                <span class="text-xs font-bold text-gray-600">Dorées</span>
+                            </label>
+
+                            <label class="flex items-center justify-between p-3.5 rounded-xl border-2 border-gray-300 cursor-pointer bg-white transition-all hover:border-gray-900">
+                                <div class="flex items-center gap-3">
+                                    <input type="radio" name="box_snack" value="Doritos" onchange="updateBoxPreview()" class="w-5 h-5 accent-brand-green">
+                                    <span class="text-2xl">🔺</span>
+                                    <span class="font-bold text-gray-900">Doritos</span>
+                                </div>
+                                <span class="text-xs font-bold text-gray-600">Tortillas</span>
+                            </label>
+                        </div>
+
+                        <!-- Choix du fruit dominant dans la box -->
+                        <div class="mt-5 pt-4 border-t-2 border-gray-200">
+                            <span class="block text-xs font-extrabold uppercase text-gray-600 mb-2">🍓 Vos fruits frais inclus :</span>
+                            <div class="grid grid-cols-2 gap-2" id="box-fruit-options">
+                                <label class="flex items-center gap-1.5 p-2 rounded-xl border-2 border-gray-900 bg-orange-100 cursor-pointer text-xs font-bold">
+                                    <input type="checkbox" name="box_fruits" value="Oranges" checked onchange="updateBoxPreview()" class="accent-brand-green">
+                                    <span>🍊 Oranges</span>
+                                </label>
+                                <label class="flex items-center gap-1.5 p-2 rounded-xl border-2 border-gray-900 bg-red-100 cursor-pointer text-xs font-bold">
+                                    <input type="checkbox" name="box_fruits" value="Fraises" checked onchange="updateBoxPreview()" class="accent-brand-green">
+                                    <span>🍓 Fraises</span>
+                                </label>
+                                <label class="flex items-center gap-1.5 p-2 rounded-xl border-2 border-gray-300 bg-white cursor-pointer text-xs font-bold">
+                                    <input type="checkbox" name="box_fruits" value="Pommes" onchange="updateBoxPreview()" class="accent-brand-green">
+                                    <span>🍎 Pommes</span>
+                                </label>
+                                <label class="flex items-center gap-1.5 p-2 rounded-xl border-2 border-gray-300 bg-white cursor-pointer text-xs font-bold">
+                                    <input type="checkbox" name="box_fruits" value="Raisins" onchange="updateBoxPreview()" class="accent-brand-green">
+                                    <span>🍇 Raisins</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ÉTAPE 2 : Choisir 1 Boisson -->
+                    <div class="bg-white/95 rounded-2xl p-5 border-3 border-gray-900 shadow-cartoon-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-xl text-gray-900 flex items-center gap-2">
+                                <span class="bg-brand-greenBright w-8 h-8 rounded-full border-2 border-gray-900 flex items-center justify-center text-base">2</span>
+                                Choisissez 1 Boisson
+                            </h3>
+                            <span class="text-xs font-extrabold uppercase bg-green-100 text-brand-green px-2.5 py-1 rounded-full border border-brand-green">Inclus</span>
+                        </div>
+                        <div class="grid grid-cols-1 gap-2 max-h-72 overflow-y-auto pr-1" id="box-drink-options">
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-gray-900 bg-brand-greenBright/20 cursor-pointer">
+                                <input type="radio" name="box_drink" value="Jus d'orange naturel" checked onchange="updateBoxPreview()" class="w-4 h-4 accent-brand-green">
+                                <span class="text-xl">🍊</span>
+                                <span class="font-bold text-sm text-gray-900">Jus d'orange naturel</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-gray-300 bg-white hover:border-gray-900 cursor-pointer">
+                                <input type="radio" name="box_drink" value="Jus de mangue naturel" onchange="updateBoxPreview()" class="w-4 h-4 accent-brand-green">
+                                <span class="text-xl">🥭</span>
+                                <span class="font-bold text-sm text-gray-900">Jus de mangue naturel</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-gray-300 bg-white hover:border-gray-900 cursor-pointer">
+                                <input type="radio" name="box_drink" value="Jus de fraise naturel" onchange="updateBoxPreview()" class="w-4 h-4 accent-brand-green">
+                                <span class="text-xl">🍓</span>
+                                <span class="font-bold text-sm text-gray-900">Jus de fraise naturel</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-gray-300 bg-white hover:border-gray-900 cursor-pointer">
+                                <input type="radio" name="box_drink" value="Jus de citron naturel" onchange="updateBoxPreview()" class="w-4 h-4 accent-brand-green">
+                                <span class="text-xl">🍋</span>
+                                <span class="font-bold text-sm text-gray-900">Jus de citron naturel</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-gray-300 bg-white hover:border-gray-900 cursor-pointer">
+                                <input type="radio" name="box_drink" value="Coca-Cola" onchange="updateBoxPreview()" class="w-4 h-4 accent-brand-green">
+                                <span class="text-xl">🥤</span>
+                                <span class="font-bold text-sm text-gray-900">Coca-Cola</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-gray-300 bg-white hover:border-gray-900 cursor-pointer">
+                                <input type="radio" name="box_drink" value="Fanta" onchange="updateBoxPreview()" class="w-4 h-4 accent-brand-green">
+                                <span class="text-xl">🧡</span>
+                                <span class="font-bold text-sm text-gray-900">Fanta</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-gray-300 bg-white hover:border-gray-900 cursor-pointer">
+                                <input type="radio" name="box_drink" value="Sprite" onchange="updateBoxPreview()" class="w-4 h-4 accent-brand-green">
+                                <span class="text-xl">💚</span>
+                                <span class="font-bold text-sm text-gray-900">Sprite</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-gray-300 bg-white hover:border-gray-900 cursor-pointer">
+                                <input type="radio" name="box_drink" value="Oasis" onchange="updateBoxPreview()" class="w-4 h-4 accent-brand-green">
+                                <span class="text-xl">🌴</span>
+                                <span class="font-bold text-sm text-gray-900">Oasis</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-gray-300 bg-white hover:border-gray-900 cursor-pointer">
+                                <input type="radio" name="box_drink" value="Iced Tea" onchange="updateBoxPreview()" class="w-4 h-4 accent-brand-green">
+                                <span class="text-xl">🍑</span>
+                                <span class="font-bold text-sm text-gray-900">Iced Tea</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-gray-300 bg-white hover:border-gray-900 cursor-pointer">
+                                <input type="radio" name="box_drink" value="Eau Naturelle" onchange="updateBoxPreview()" class="w-4 h-4 accent-brand-green">
+                                <span class="text-xl">💧</span>
+                                <span class="font-bold text-sm text-gray-900">Eau Naturelle</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- ÉTAPE 3 : Récapitulatif de la Box + Fruits & Haribo inclus -->
+                    <div class="bg-white/95 rounded-2xl p-5 border-3 border-gray-900 shadow-cartoon-sm flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-gray-900 flex items-center gap-2 mb-4">
+                                <span class="bg-brand-purple text-white w-8 h-8 rounded-full border-2 border-gray-900 flex items-center justify-center text-base">3</span>
+                                Votre Box Gourmande
+                            </h3>
+
+                            <div class="bg-amber-50 border-2 border-dashed border-amber-700 rounded-xl p-4 space-y-3 mb-4">
+                                <div class="flex items-center justify-between text-sm font-bold">
+                                    <span class="text-gray-600">Chips choisies :</span>
+                                    <span id="preview-snack" class="text-gray-900 font-extrabold">Chips Lay's</span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm font-bold">
+                                    <span class="text-gray-600">Boisson choisie :</span>
+                                    <span id="preview-drink" class="text-gray-900 font-extrabold">Jus d'orange naturel</span>
+                                </div>
+                                <hr class="border-amber-300">
+                                <div>
+                                    <span class="text-xs font-extrabold uppercase text-brand-green block mb-1">✔ Fruits frais sélectionnés :</span>
+                                    <p id="preview-fruits" class="text-xs font-bold text-gray-800 bg-white px-2.5 py-1.5 rounded-lg border border-amber-300">
+                                        Oranges, Fraises
+                                    </p>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-extrabold uppercase text-brand-purple block mb-1">✔ Bonus gourmand inclus :</span>
+                                    <span class="inline-block bg-purple-100 text-purple-900 text-xs font-bold px-2.5 py-1 rounded-full border border-purple-300">🧸 Bonbons Haribo assortis</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="addCustomBoxToCart()" class="w-full cartoon-btn bg-brand-greenBright hover:bg-brand-green text-gray-900 font-display font-bold text-base sm:text-lg py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                            <span>🛒 Ajouter ma Box (3 000 FCFA)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MENU À LA CARTE AVEC FILTRES ================= -->
+    <section id="menu-carte" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-8">
+                <h2 class="font-display font-bold text-4xl sm:text-5xl text-gray-900">
+                    Notre Menu <span class="text-brand-purple text-outline-sm">À La Carte</span>
+                </h2>
+                <p class="text-gray-600 font-bold text-base sm:text-lg mt-2">
+                    Tous nos produits frais et gourmands disponibles à l'unité ou au kilogramme !
+                </p>
+            </div>
+
+            <!-- Barre d'onglets de filtrage par catégorie -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12" id="category-tabs">
+                <button onclick="filterCategory('all')" data-cat="all" class="cat-tab cartoon-btn bg-brand-yellow text-gray-900 font-display font-bold px-5 py-2.5 rounded-2xl text-sm sm:text-base cursor-pointer">
+                    ✨ Tout voir
+                </button>
+                <button onclick="filterCategory('snacks')" data-cat="snacks" class="cat-tab cartoon-btn bg-white text-gray-900 font-display font-bold px-5 py-2.5 rounded-2xl text-sm sm:text-base cursor-pointer">
+                    🍿 Snacks (2 000 - 2 500 FCFA)
+                </button>
+                <button onclick="filterCategory('jus')" data-cat="jus" class="cat-tab cartoon-btn bg-white text-gray-900 font-display font-bold px-5 py-2.5 rounded-2xl text-sm sm:text-base cursor-pointer">
+                    🍹 Jus Naturels (1 000 - 1 500 FCFA)
+                </button>
+                <button onclick="filterCategory('boissons')" data-cat="boissons" class="cat-tab cartoon-btn bg-white text-gray-900 font-display font-bold px-5 py-2.5 rounded-2xl text-sm sm:text-base cursor-pointer">
+                    🥤 Boissons (500 FCFA)
+                </button>
+                <button onclick="filterCategory('fruits')" data-cat="fruits" class="cat-tab cartoon-btn bg-white text-gray-900 font-display font-bold px-5 py-2.5 rounded-2xl text-sm sm:text-base cursor-pointer">
+                    🍎 Fruits au kg (1 000 FCFA/kg)
+                </button>
+            </div>
+
+            <!-- SECTION 1 : SNACKS -->
+            <div id="section-snacks" class="menu-section mb-16">
+                <div class="flex justify-center mb-8">
+                    <div class="wood-plank px-10 py-3 rounded-2xl -rotate-1 inline-flex items-center gap-3">
+                        <span class="text-2xl sm:text-3xl">🍿</span>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-gray-900 tracking-wide">Snacks & Bonbons</h3>
+                    </div>
+                </div>
+                <div id="snacks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto"></div>
+            </div>
+
+            <!-- SECTION 2 : JUS NATURELS & MÉLANGE AU CHOIX -->
+            <div id="section-jus" class="menu-section mb-16">
+                <div class="flex justify-center mb-8">
+                    <div class="wood-plank px-10 py-3 rounded-2xl rotate-1 inline-flex items-center gap-3">
+                        <span class="text-2xl sm:text-3xl">🍹</span>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-gray-900 tracking-wide">Jus 100% Naturels</h3>
+                    </div>
+                </div>
+                <div id="jus-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- SECTION 3 : BOISSONS FRAÎCHES (500 FCFA) -->
+            <div id="section-boissons" class="menu-section mb-16">
+                <div class="flex justify-center mb-8">
+                    <div class="wood-plank px-10 py-3 rounded-2xl -rotate-1 inline-flex items-center gap-3">
+                        <span class="text-2xl sm:text-3xl">🥤</span>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-gray-900 tracking-wide">Boissons & Sodas — 500 FCFA</h3>
+                    </div>
+                </div>
+                <div id="boissons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- SECTION 4 : FRUITS FRAIS AU KILOGRAMME (1 000 FCFA / KG) -->
+            <div id="section-fruits" class="menu-section">
+                <div id="menu-fruits" class="flex justify-center mb-8">
+                    <div class="wood-plank px-10 py-3 rounded-2xl rotate-1 inline-flex items-center gap-3">
+                        <span class="text-2xl sm:text-3xl">🍓</span>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-gray-900 tracking-wide">Fruits Frais — 1 000 FCFA / kg</h3>
+                    </div>
+                </div>
+                <div id="fruits-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-gray-900 text-white border-t-4 border-brand-yellow mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <!-- Colonne 1 : Marque -->
+                <div>
+                    <div class="flex items-baseline font-display font-bold text-3xl mb-3">
+                        <span class="text-brand-greenBright">Good</span>
+                        <span class="text-brand-purpleLight ml-1.5">Food</span>
+                        <span class="ml-1.5 text-xl">👑</span>
+                    </div>
+                    <p class="text-brand-yellow font-display font-semibold text-lg mb-2">
+                        « Le bon goût de la nature ! »
+                    </p>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Votre coin gourmand pour des jus de fruits 100% naturels, des snacks croustillants et des box généreuses préparées avec amour.
+                    </p>
+                </div>
+
+                <!-- Colonne 2 : Horaires -->
+                <div>
+                    <h4 class="font-display font-bold text-xl text-brand-yellow mb-3">🕒 Horaires d'ouverture</h4>
+                    <ul class="space-y-1.5 text-gray-300 text-sm font-semibold">
+                        <li class="flex justify-between max-w-xs"><span>Lundi - Vendredi :</span> <span class="text-white">09h00 - 21h00</span></li>
+                        <li class="flex justify-between max-w-xs"><span>Samedi :</span> <span class="text-white">10h00 - 22h00</span></li>
+                        <li class="flex justify-between max-w-xs"><span>Dimanche :</span> <span class="text-brand-greenBright">11h00 - 20h00</span></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 3 : Contact & Réseaux -->
+                <div>
+                    <h4 class="font-display font-bold text-xl text-brand-yellow mb-3">📍 Contact & Réseaux</h4>
+                    <p class="text-gray-300 text-sm font-semibold mb-1">📌 Dakar, Sénégal — Service rapide & frais</p>
+                    <p class="text-gray-300 text-sm font-semibold mb-4">📞 +221 77 000 00 00 • bonjour@goodfood-nature.sn</p>
+                    <div class="flex gap-3">
+                        <a href="#accueil" class="bg-brand-greenBright text-gray-900 font-display font-bold px-3.5 py-1.5 rounded-xl text-sm hover:opacity-90 transition">Instagram</a>
+                        <a href="#accueil" class="bg-brand-purpleLight text-white font-display font-bold px-3.5 py-1.5 rounded-xl text-sm hover:opacity-90 transition">TikTok</a>
+                        <a href="#accueil" class="bg-brand-yellow text-gray-900 font-display font-bold px-3.5 py-1.5 rounded-xl text-sm hover:opacity-90 transition">Snapchat</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-xs font-semibold">
+                © 2026 Good Food — Snacks • Fruits • Jus Naturels. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= PANIER SLIDE-OVER (DRAWER) ================= -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[440px] bg-white border-l-4 border-gray-900 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header du Panier -->
+        <div class="p-5 bg-brand-yellow border-b-4 border-gray-900 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🛒</span>
+                <h3 class="font-display font-bold text-2xl text-gray-900">Votre Panier</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="cartoon-btn bg-white w-10 h-10 rounded-xl font-display font-bold text-xl flex items-center justify-center cursor-pointer" aria-label="Fermer le panier">
+                ✕
+            </button>
+        </div>
+
+        <!-- Contenu du Panier -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Articles injectés dynamiquement -->
+        </div>
+
+        <!-- Pied du Panier (Mode de retrait + Total + Validation) -->
+        <div id="cart-footer" class="p-5 bg-gray-50 border-t-4 border-gray-900 space-y-4">
+            <!-- Choix Livraison / À emporter -->
+            <div>
+                <span class="block text-xs font-extrabold uppercase text-gray-500 mb-1.5">Mode de récupération :</span>
+                <div class="grid grid-cols-2 gap-2">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="delivery_mode" value="À emporter (Sur place)" checked class="peer sr-only">
+                        <div class="text-center py-2 px-3 rounded-xl border-2 border-gray-900 bg-white peer-checked:bg-brand-greenBright font-bold text-sm transition">
+                            🛍️ À emporter
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="delivery_mode" value="Livraison Express" class="peer sr-only">
+                        <div class="text-center py-2 px-3 rounded-xl border-2 border-gray-900 bg-white peer-checked:bg-brand-yellow font-bold text-sm transition">
+                            🛵 Livraison
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Choix du mode de paiement (Wave, Orange Money, Espèces) -->
+            <div>
+                <span class="block text-xs font-extrabold uppercase text-gray-500 mb-1.5">Mode de paiement :</span>
+                <div class="grid grid-cols-3 gap-2">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="payment_mode" value="Wave" checked onchange="updatePaymentInstructions()" class="peer sr-only">
+                        <div class="text-center py-2 px-2 rounded-xl border-2 border-gray-900 bg-white peer-checked:bg-sky-400 peer-checked:text-gray-900 font-bold text-xs sm:text-sm transition flex flex-col items-center justify-center gap-0.5">
+                            <span>🐧</span>
+                            <span>Wave</span>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="payment_mode" value="Orange Money" onchange="updatePaymentInstructions()" class="peer sr-only">
+                        <div class="text-center py-2 px-2 rounded-xl border-2 border-gray-900 bg-white peer-checked:bg-orange-500 peer-checked:text-white font-bold text-xs sm:text-sm transition flex flex-col items-center justify-center gap-0.5">
+                            <span>🟠</span>
+                            <span>Orange Money</span>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="payment_mode" value="Espèces" onchange="updatePaymentInstructions()" class="peer sr-only">
+                        <div class="text-center py-2 px-2 rounded-xl border-2 border-gray-900 bg-white peer-checked:bg-brand-greenBright peer-checked:text-gray-900 font-bold text-xs sm:text-sm transition flex flex-col items-center justify-center gap-0.5">
+                            <span>💵</span>
+                            <span>Espèces</span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Encadré explicatif selon le mode de paiement choisi -->
+                <div id="payment-instructions-box" class="mt-2.5 p-3 rounded-xl border-2 border-dashed border-gray-400 bg-white text-xs font-bold text-gray-700 leading-relaxed">
+                    <!-- Rempli dynamiquement par updatePaymentInstructions() -->
+                </div>
+            </div>
+
+            <!-- Total -->
+            <div class="flex items-center justify-between text-xl font-display font-bold text-gray-900 pt-1">
+                <span>Total à payer :</span>
+                <span id="cart-total" class="text-2xl text-brand-green">0 FCFA</span>
+            </div>
+
+            <button onclick="checkoutOrder()" id="checkout-btn" class="w-full cartoon-btn bg-brand-purple hover:bg-brand-purpleLight text-white font-display font-bold text-lg py-3.5 rounded-2xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                ✨ Valider ma commande
+            </button>
+        </div>
+    </aside>
+
+    <!-- ================= MODALE MÉLANGE DE JUS AU CHOIX (1 500 FCFA) ================= -->
+    <div id="mix-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white border-4 border-gray-900 rounded-3xl max-w-md w-full p-6 shadow-cartoon relative">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl">🍹</span>
+                    <div>
+                        <h3 class="font-display font-bold text-2xl text-gray-900 leading-tight">Cocktail / Mélange</h3>
+                        <span class="text-xs font-extrabold uppercase bg-brand-purple text-white px-2.5 py-0.5 rounded-full">1 500 FCFA</span>
+                    </div>
+                </div>
+                <button onclick="closeMixModal()" class="cartoon-btn bg-gray-100 w-9 h-9 rounded-xl font-display font-bold text-lg flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <p class="text-gray-600 text-sm font-bold mb-4">
+                Sélectionnez <strong class="text-gray-900">2 ou 3 fruits frais</strong> à presser ensemble pour votre cocktail sur-mesure :
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 mb-5" id="mix-fruit-choices">
+                <label class="flex items-center gap-2.5 p-3 rounded-2xl border-2 border-gray-900 bg-orange-100 cursor-pointer font-bold text-sm">
+                    <input type="checkbox" name="mix_fruit" value="Orange" checked onchange="validateMixSelection()" class="w-4 h-4 accent-brand-green">
+                    <span class="text-xl">🍊</span>
+                    <span>Orange</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-2xl border-2 border-gray-900 bg-yellow-100 cursor-pointer font-bold text-sm">
+                    <input type="checkbox" name="mix_fruit" value="Mangue" checked onchange="validateMixSelection()" class="w-4 h-4 accent-brand-green">
+                    <span class="text-xl">🥭</span>
+                    <span>Mangue</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-2xl border-2 border-gray-300 bg-white cursor-pointer font-bold text-sm">
+                    <input type="checkbox" name="mix_fruit" value="Fraise" onchange="validateMixSelection()" class="w-4 h-4 accent-brand-green">
+                    <span class="text-xl">🍓</span>
+                    <span>Fraise</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-2xl border-2 border-gray-300 bg-white cursor-pointer font-bold text-sm">
+                    <input type="checkbox" name="mix_fruit" value="Citron" onchange="validateMixSelection()" class="w-4 h-4 accent-brand-green">
+                    <span class="text-xl">🍋</span>
+                    <span>Citron</span>
+                </label>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-amber-400 rounded-xl p-3 mb-4 text-center">
+                <span class="text-xs font-extrabold uppercase text-amber-800 block">Votre mélange sélectionné :</span>
+                <span id="mix-preview-text" class="font-display font-bold text-base text-gray-900">Orange + Mangue</span>
+            </div>
+
+            <button onclick="addCustomMixToCart()" id="add-mix-btn" class="w-full cartoon-btn bg-brand-greenBright hover:bg-brand-green text-gray-900 font-display font-bold text-lg py-3 rounded-2xl cursor-pointer">
+                🛒 Ajouter le mélange (1 500 FCFA)
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODALE DE CONFIRMATION DE COMMANDE ================= -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white border-4 border-gray-900 rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-cartoon relative animate-bounce-once">
+            <div class="w-20 h-20 bg-brand-greenBright border-4 border-gray-900 rounded-full flex items-center justify-center text-4xl mx-auto mb-4 shadow-cartoon-sm">
+                🎉
+            </div>
+            <h3 class="font-display font-bold text-3xl text-gray-900 mb-2">
+                Commande confirmée !
+            </h3>
+            <p class="text-gray-600 font-bold mb-4">
+                Merci d'avoir choisi <span class="text-brand-green">Good Food</span> ! Votre commande est en cours de préparation avec amour.
+            </p>
+            <div id="order-summary-modal" class="bg-amber-50 border-2 border-gray-900 rounded-2xl p-4 text-left text-sm font-bold space-y-1.5 mb-6">
+                <!-- Détails commande -->
+            </div>
+            <button onclick="closeOrderModal()" class="w-full cartoon-btn bg-brand-yellow hover:bg-brand-yellowWarm text-gray-900 font-display font-bold text-lg py-3 rounded-2xl cursor-pointer">
+                Super, merci ! 🍓
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= LOGIQUE JAVASCRIPT ================= -->
+    <script>
+        // Catalogue complet Good Food avec les tarifs exacts en FCFA
+        const MENU_ITEMS = [
+            // 1. SNACKS & BONBONS
+            {
+                id: 'snack-lays',
+                category: 'snacks',
+                name: "Chips Lay's",
+                price: 2500,
+                desc: "Grand paquet de chips dorées et croustillantes au sel fin.",
+                bg: "bg-red-100",
+                badgeColor: "bg-red-500 text-white",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="20" y="10" width="40" height="60" rx="6" fill="#ef4444" stroke="#1e272e" stroke-width="3"/><ellipse cx="40" cy="36" rx="14" ry="11" fill="#facc15" stroke="#1e272e" stroke-width="2.5"/><text x="40" y="40" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="10" fill="#1e272e">Lay's</text><circle cx="33" cy="56" r="5" fill="#fde047" stroke="#1e272e" stroke-width="2"/><circle cx="46" cy="55" r="5" fill="#fde047" stroke="#1e272e" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'snack-doritos',
+                category: 'snacks',
+                name: "Doritos",
+                price: 2500,
+                desc: "Grand paquet de tortillas de maïs ultra croquantes.",
+                bg: "bg-amber-100",
+                badgeColor: "bg-amber-400 text-gray-900",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="20" y="10" width="40" height="60" rx="6" fill="#f59e0b" stroke="#1e272e" stroke-width="3"/><polygon points="40,22 54,48 26,48" fill="#1e272e"/><polygon points="40,26 50,45 30,45" fill="#facc15"/><text x="40" y="60" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="9" fill="#1e272e">DORITOS</text></svg>`
+            },
+            {
+                id: 'snack-haribo',
+                category: 'snacks',
+                name: "Haribo",
+                price: 2000,
+                desc: "Sachet d'oursons gélifiés fruités et tendres.",
+                bg: "bg-purple-100",
+                badgeColor: "bg-brand-purple text-white",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="18" y="12" width="44" height="56" rx="6" fill="#8e44ad" stroke="#1e272e" stroke-width="3"/><rect x="23" y="18" width="34" height="14" rx="3" fill="#ef4444" stroke="#1e272e" stroke-width="2"/><text x="40" y="28" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="9" fill="#ffffff">HARIBO</text><circle cx="32" cy="48" r="5" fill="#4cd137" stroke="#1e272e" stroke-width="2"/><circle cx="48" cy="48" r="5" fill="#f1c40f" stroke="#1e272e" stroke-width="2"/><circle cx="40" cy="56" r="5" fill="#ef4444" stroke="#1e272e" stroke-width="2"/></svg>`
+            },
+
+            // 2. JUS NATURELS (1 000 FCFA & 1 500 FCFA)
+            {
+                id: 'jus-orange',
+                category: 'jus',
+                name: "Jus d'orange naturel",
+                price: 1000,
+                desc: "100% pur jus d'oranges fraîches pressées du jour.",
+                bg: "bg-orange-100",
+                badgeColor: "bg-orange-500 text-white",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="33" y="8" width="14" height="7" rx="2" fill="#27ae60" stroke="#1e272e" stroke-width="2.5"/><path d="M26 24 C26 18 33 15 33 15 H47 C47 15 54 18 54 24 V66 C54 70 50 72 46 72 H34 C30 72 26 70 26 66 Z" fill="#f97316" stroke="#1e272e" stroke-width="3"/><circle cx="40" cy="48" r="10" fill="#fed7aa" stroke="#1e272e" stroke-width="2"/><text x="40" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="9" fill="#1e272e">JUS</text></svg>`
+            },
+            {
+                id: 'jus-mangue',
+                category: 'jus',
+                name: "Jus de mangue naturel",
+                price: 1000,
+                desc: "Nectar onctueux de mangues mûries au soleil.",
+                bg: "bg-yellow-100",
+                badgeColor: "bg-brand-yellow text-gray-900",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="33" y="8" width="14" height="7" rx="2" fill="#27ae60" stroke="#1e272e" stroke-width="2.5"/><path d="M26 24 C26 18 33 15 33 15 H47 C47 15 54 18 54 24 V66 C54 70 50 72 46 72 H34 C30 72 26 70 26 66 Z" fill="#facc15" stroke="#1e272e" stroke-width="3"/><ellipse cx="40" cy="49" rx="8" ry="11" fill="#fb923c" stroke="#1e272e" stroke-width="2"/><text x="40" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="9" fill="#1e272e">JUS</text></svg>`
+            },
+            {
+                id: 'jus-fraise',
+                category: 'jus',
+                name: "Jus de fraise naturel",
+                price: 1000,
+                desc: "Douceur fruitée préparée avec des fraises fraîches.",
+                bg: "bg-rose-100",
+                badgeColor: "bg-rose-500 text-white",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="33" y="8" width="14" height="7" rx="2" fill="#27ae60" stroke="#1e272e" stroke-width="2.5"/><path d="M26 24 C26 18 33 15 33 15 H47 C47 15 54 18 54 24 V66 C54 70 50 72 46 72 H34 C30 72 26 70 26 66 Z" fill="#e11d48" stroke="#1e272e" stroke-width="3"/><path d="M33 44 C33 40 47 40 47 44 C47 52 40 58 40 58 C40 58 33 52 33 44 Z" fill="#fda4af" stroke="#1e272e" stroke-width="2"/><text x="40" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="9" fill="#ffffff">JUS</text></svg>`
+            },
+            {
+                id: 'jus-citron',
+                category: 'jus',
+                name: "Jus de citron naturel",
+                price: 1000,
+                desc: "Citronnade maison ultra-fraîche et désaltérante.",
+                bg: "bg-lime-100",
+                badgeColor: "bg-lime-400 text-gray-900",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="33" y="8" width="14" height="7" rx="2" fill="#27ae60" stroke="#1e272e" stroke-width="2.5"/><path d="M26 24 C26 18 33 15 33 15 H47 C47 15 54 18 54 24 V66 C54 70 50 72 46 72 H34 C30 72 26 70 26 66 Z" fill="#fef08a" stroke="#1e272e" stroke-width="3"/><ellipse cx="40" cy="49" rx="10" ry="7" fill="#fde047" stroke="#1e272e" stroke-width="2"/><text x="40" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="9" fill="#1e272e">JUS</text></svg>`
+            },
+            {
+                id: 'jus-melange',
+                category: 'jus',
+                name: "Cocktail / Mélange au choix",
+                price: 1500,
+                desc: "Mixez 2 ou 3 fruits frais au choix (Orange, Mangue, Fraise, Citron) !",
+                bg: "bg-gradient-to-br from-orange-100 via-pink-100 to-yellow-100",
+                badgeColor: "bg-brand-purple text-white",
+                isCustomMix: true,
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="33" y="8" width="14" height="7" rx="2" fill="#8e44ad" stroke="#1e272e" stroke-width="2.5"/><path d="M26 24 C26 18 33 15 33 15 H47 C47 15 54 18 54 24 V66 C54 70 50 72 46 72 H34 C30 72 26 70 26 66 Z" fill="#ec4899" stroke="#1e272e" stroke-width="3"/><circle cx="35" cy="48" r="6" fill="#facc15" stroke="#1e272e" stroke-width="1.5"/><circle cx="45" cy="51" r="6" fill="#fb923c" stroke="#1e272e" stroke-width="1.5"/><text x="40" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="9" fill="#ffffff">MIX</text></svg>`
+            },
+
+            // 3. BOISSONS & SODAS (500 FCFA)
+            {
+                id: 'boisson-coca',
+                category: 'boissons',
+                name: "Coca-Cola",
+                price: 500,
+                desc: "Canette glacée 33cl bien fraîche.",
+                bg: "bg-red-100",
+                badgeColor: "bg-red-600 text-white",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="26" y="14" width="28" height="52" rx="5" fill="#dc2626" stroke="#1e272e" stroke-width="3"/><rect x="28" y="12" width="24" height="4" rx="2" fill="#cbd5e1" stroke="#1e272e" stroke-width="2"/><text x="40" y="44" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="9" fill="#ffffff">COCA</text></svg>`
+            },
+            {
+                id: 'boisson-fanta',
+                category: 'boissons',
+                name: "Fanta",
+                price: 500,
+                desc: "Canette glacée saveur orange pétillante.",
+                bg: "bg-orange-100",
+                badgeColor: "bg-orange-500 text-white",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="26" y="14" width="28" height="52" rx="5" fill="#f97316" stroke="#1e272e" stroke-width="3"/><rect x="28" y="12" width="24" height="4" rx="2" fill="#cbd5e1" stroke="#1e272e" stroke-width="2"/><circle cx="40" cy="41" r="10" fill="#2563eb" stroke="#1e272e" stroke-width="1.5"/><text x="40" y="44" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="8" fill="#ffffff">FANTA</text></svg>`
+            },
+            {
+                id: 'boisson-sprite',
+                category: 'boissons',
+                name: "Sprite",
+                price: 500,
+                desc: "Canette glacée citron-citron vert rafraîchissante.",
+                bg: "bg-emerald-100",
+                badgeColor: "bg-emerald-600 text-white",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="26" y="14" width="28" height="52" rx="5" fill="#16a34a" stroke="#1e272e" stroke-width="3"/><rect x="28" y="12" width="24" height="4" rx="2" fill="#cbd5e1" stroke="#1e272e" stroke-width="2"/><text x="40" y="44" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="8.5" fill="#fef08a">SPRITE</text></svg>`
+            },
+            {
+                id: 'boisson-oasis',
+                category: 'boissons',
+                name: "Oasis",
+                price: 500,
+                desc: "Boisson fruitée tropicale sans bulles bien fraîche.",
+                bg: "bg-amber-100",
+                badgeColor: "bg-amber-500 text-gray-900",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="26" y="14" width="28" height="52" rx="5" fill="#f59e0b" stroke="#1e272e" stroke-width="3"/><rect x="28" y="12" width="24" height="4" rx="2" fill="#cbd5e1" stroke="#1e272e" stroke-width="2"/><text x="40" y="44" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="9" fill="#ffffff">OASIS</text></svg>`
+            },
+            {
+                id: 'boisson-icedtea',
+                category: 'boissons',
+                name: "Iced Tea",
+                price: 500,
+                desc: "Thé glacé saveur pêche ultra désaltérant.",
+                bg: "bg-yellow-100",
+                badgeColor: "bg-yellow-500 text-gray-900",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="26" y="14" width="28" height="52" rx="5" fill="#eab308" stroke="#1e272e" stroke-width="3"/><rect x="28" y="12" width="24" height="4" rx="2" fill="#cbd5e1" stroke="#1e272e" stroke-width="2"/><text x="40" y="41" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="8" fill="#1e272e">ICED</text><text x="40" y="50" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="8" fill="#1e272e">TEA</text></svg>`
+            },
+            {
+                id: 'boisson-eau',
+                category: 'boissons',
+                name: "Eau Naturelle",
+                price: 500,
+                desc: "Bouteille d'eau minérale pure et bien fraîche.",
+                bg: "bg-sky-100",
+                badgeColor: "bg-sky-500 text-white",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="34" y="8" width="12" height="6" rx="2" fill="#0284c7" stroke="#1e272e" stroke-width="2.5"/><rect x="27" y="18" width="26" height="52" rx="6" fill="#bae6fd" stroke="#1e272e" stroke-width="3"/><path d="M40 34 C40 34 33 44 33 49 A7 7 0 0 0 47 49 C47 44 40 34 40 34 Z" fill="#0284c7" stroke="#1e272e" stroke-width="2"/></svg>`
+            },
+
+            // 4. FRUITS FRAIS AU KILOGRAMME (1 000 FCFA / KG)
+            {
+                id: 'fruit-oranges',
+                category: 'fruits',
+                name: "Oranges fraîches (1 kg)",
+                price: 1000,
+                unit: "kg",
+                desc: "Oranges juteuses et sucrées vendues au kilogramme.",
+                bg: "bg-orange-100",
+                badgeColor: "bg-orange-500 text-white",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><circle cx="40" cy="44" r="20" fill="#f97316" stroke="#1e272e" stroke-width="3"/><path d="M40 24 C40 16 52 14 54 20 C48 24 40 24 40 24 Z" fill="#22c55e" stroke="#1e272e" stroke-width="2.5"/></svg>`
+            },
+            {
+                id: 'fruit-fraises',
+                category: 'fruits',
+                name: "Fraises fraîches (1 kg)",
+                price: 1000,
+                unit: "kg",
+                desc: "Fraises rouges parfumées sélectionnées avec soin (1 kg).",
+                bg: "bg-red-100",
+                badgeColor: "bg-red-500 text-white",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><path d="M24 32 C24 22 56 22 56 32 C56 50 40 66 40 66 C40 66 24 50 24 32 Z" fill="#ef4444" stroke="#1e272e" stroke-width="3"/><path d="M30 25 L40 31 L50 25 L44 20 L36 20 Z" fill="#22c55e" stroke="#1e272e" stroke-width="2"/><circle cx="35" cy="40" r="1.5" fill="#fef08a"/><circle cx="45" cy="40" r="1.5" fill="#fef08a"/><circle cx="40" cy="50" r="1.5" fill="#fef08a"/></svg>`
+            },
+            {
+                id: 'fruit-pommes',
+                category: 'fruits',
+                name: "Pommes fraîches (1 kg)",
+                price: 1000,
+                unit: "kg",
+                desc: "Pommes croquantes et vitaminées vendues au kilo.",
+                bg: "bg-rose-100",
+                badgeColor: "bg-rose-600 text-white",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><path d="M40 28 C30 22 20 30 22 46 C24 60 34 66 40 63 C46 66 56 60 58 46 C60 30 50 22 40 28 Z" fill="#e11d48" stroke="#1e272e" stroke-width="3"/><path d="M40 28 V18" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><path d="M40 21 C45 16 52 18 50 23 C46 25 40 21 40 21 Z" fill="#22c55e" stroke="#1e272e" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'fruit-raisins',
+                category: 'fruits',
+                name: "Raisins frais (1 kg)",
+                price: 1000,
+                unit: "kg",
+                desc: "Grappes de raisins doux et sans pépins (1 kg).",
+                bg: "bg-purple-100",
+                badgeColor: "bg-brand-purple text-white",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><path d="M40 22 V14" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="32" r="7" fill="#9333ea" stroke="#1e272e" stroke-width="2.5"/><circle cx="47" cy="32" r="7" fill="#9333ea" stroke="#1e272e" stroke-width="2.5"/><circle cx="28" cy="44" r="7" fill="#a855f7" stroke="#1e272e" stroke-width="2.5"/><circle cx="40" cy="44" r="7" fill="#9333ea" stroke="#1e272e" stroke-width="2.5"/><circle cx="52" cy="44" r="7" fill="#a855f7" stroke="#1e272e" stroke-width="2.5"/><circle cx="34" cy="56" r="7" fill="#9333ea" stroke="#1e272e" stroke-width="2.5"/><circle cx="46" cy="56" r="7" fill="#9333ea" stroke="#1e272e" stroke-width="2.5"/><circle cx="40" cy="66" r="7" fill="#a855f7" stroke="#1e272e" stroke-width="2.5"/></svg>`
+            }
+        ];
+
+        // État du panier
+        let cart = [];
+
+        // Formater le prix en FCFA (ex: 3 000 FCFA)
+        function formatPrice(value) {
+            return Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+        }
+
+        // Afficher une notification Toast non bloquante
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-gray-900 text-white border-3 border-brand-yellow px-5 py-3 rounded-2xl shadow-cartoon font-display font-semibold text-sm sm:text-base flex items-center justify-between gap-3 transition-all duration-300 transform translate-y-2 opacity-0';
+            toast.innerHTML = `<span>${message}</span><span class="text-brand-greenBright font-bold">✔</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // Filtrage par onglets
+        function filterCategory(category) {
+            // Mettre à jour le style actif des onglets
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.remove('bg-white');
+                    btn.classList.add('bg-brand-yellow');
+                } else {
+                    btn.classList.remove('bg-brand-yellow');
+                    btn.classList.add('bg-white');
+                }
+            });
+
+            // Afficher / Masquer les sections correspondantes
+            const sections = {
+                snacks: document.getElementById('section-snacks'),
+                jus: document.getElementById('section-jus'),
+                boissons: document.getElementById('section-boissons'),
+                fruits: document.getElementById('section-fruits')
+            };
+
+            Object.keys(sections).forEach(key => {
+                if (category === 'all' || category === key) {
+                    sections[key].classList.remove('hidden');
+                } else {
+                    sections[key].classList.add('hidden');
+                }
+            });
+        }
+
+        // Générer les cartes du menu
+        function renderMenus() {
+            const grids = {
+                snacks: document.getElementById('snacks-grid'),
+                jus: document.getElementById('jus-grid'),
+                boissons: document.getElementById('boissons-grid'),
+                fruits: document.getElementById('fruits-grid')
+            };
+
+            MENU_ITEMS.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'cartoon-card bg-white rounded-3xl p-5 flex flex-col justify-between';
+
+                const priceLabel = item.unit === 'kg' ? `${formatPrice(item.price)} / kg` : formatPrice(item.price);
+                const btnText = item.isCustomMix
+                    ? '🎨 Composer mon mélange'
+                    : (item.unit === 'kg' ? '+ Ajouter 1 kg' : '+ Ajouter');
+                const btnAction = item.isCustomMix
+                    ? 'openMixModal()'
+                    : `addItemToCart('${item.id}')`;
+                const btnBg = item.isCustomMix
+                    ? 'bg-brand-purple hover:bg-brand-purpleLight text-white'
+                    : 'bg-brand-yellow hover:bg-brand-yellowWarm text-gray-900';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="${item.bg} border-2 border-gray-900 rounded-2xl p-4 mb-4 relative flex items-center justify-center">
+                            <span class="absolute top-2.5 right-2.5 ${item.badgeColor} font-display font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full border-2 border-gray-900">
+                                ${priceLabel}
+                            </span>
+                            ${item.svg}
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-gray-900 mb-1">${item.name}</h4>
+                        <p class="text-gray-600 text-sm font-semibold mb-4">${item.desc}</p>
+                    </div>
+                    <button onclick="${btnAction}" class="w-full cartoon-btn ${btnBg} font-display font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                        <span>${btnText}</span>
+                    </button>
+                `;
+
+                if (grids[item.category]) {
+                    grids[item.category].appendChild(card);
+                }
+            });
+        }
+
+        // Mettre à jour l'aperçu visuel de la Snack Box (3 000 FCFA)
+        function updateBoxPreview() {
+            const selectedSnack = document.querySelector('input[name="box_snack"]:checked').value;
+            const selectedDrink = document.querySelector('input[name="box_drink"]:checked').value;
+            const checkedFruits = Array.from(document.querySelectorAll('input[name="box_fruits"]:checked')).map(cb => cb.value);
+
+            document.getElementById('preview-snack').textContent = selectedSnack;
+            document.getElementById('preview-drink').textContent = selectedDrink;
+            document.getElementById('preview-fruits').textContent = checkedFruits.length > 0 ? checkedFruits.join(', ') : 'Assortiment du chef';
+
+            // Style visuel des boutons radio actifs (Chips)
+            document.querySelectorAll('#box-snack-options label').forEach(lbl => {
+                const input = lbl.querySelector('input');
+                if (input.checked) {
+                    lbl.classList.add('border-gray-900', 'bg-brand-yellow/25');
+                    lbl.classList.remove('border-gray-300', 'bg-white');
+                } else {
+                    lbl.classList.remove('border-gray-900', 'bg-brand-yellow/25');
+                    lbl.classList.add('border-gray-300', 'bg-white');
+                }
+            });
+
+            // Style visuel des boutons radio actifs (Boissons)
+            document.querySelectorAll('#box-drink-options label').forEach(lbl => {
+                const input = lbl.querySelector('input');
+                if (input.checked) {
+                    lbl.classList.add('border-gray-900', 'bg-brand-greenBright/20');
+                    lbl.classList.remove('border-gray-300', 'bg-white');
+                } else {
+                    lbl.classList.remove('border-gray-900', 'bg-brand-greenBright/20');
+                    lbl.classList.add('border-gray-300', 'bg-white');
+                }
+            });
+
+            // Style visuel des fruits cochés
+            document.querySelectorAll('#box-fruit-options label').forEach(lbl => {
+                const input = lbl.querySelector('input');
+                if (input.checked) {
+                    lbl.classList.add('border-gray-900', 'bg-amber-100');
+                    lbl.classList.remove('border-gray-300', 'bg-white');
+                } else {
+                    lbl.classList.remove('border-gray-900', 'bg-amber-100');
+                    lbl.classList.add('border-gray-300', 'bg-white');
+                }
+            });
+        }
+
+        // Ajouter la Box personnalisée au panier (3 000 FCFA)
+        function addCustomBoxToCart() {
+            const snack = document.querySelector('input[name="box_snack"]:checked').value;
+            const drink = document.querySelector('input[name="box_drink"]:checked').value;
+            const checkedFruits = Array.from(document.querySelectorAll('input[name="box_fruits"]:checked')).map(cb => cb.value);
+            const fruitsText = checkedFruits.length > 0 ? checkedFruits.join(', ') : 'Fruits frais';
+            const customId = `box-${snack}-${drink}-${fruitsText}`;
+
+            const existing = cart.find(item => item.id === customId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: customId,
+                    name: "Le Grand Snack Box",
+                    details: `${snack} + ${drink} + ${fruitsText} + Haribo`,
+                    price: 3000,
+                    qty: 1,
+                    emoji: "📦"
+                });
+            }
+
+            updateCartUI();
+            showToast(`📦 Le Grand Snack Box (3 000 FCFA) ajouté !`);
+        }
+
+        // Modale Mélange de Jus au choix (1 500 FCFA)
+        function openMixModal() {
+            const modal = document.getElementById('mix-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            validateMixSelection();
+        }
+
+        function closeMixModal() {
+            const modal = document.getElementById('mix-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function validateMixSelection() {
+            const checkboxes = document.querySelectorAll('input[name="mix_fruit"]');
+            const checked = Array.from(checkboxes).filter(cb => cb.checked);
+            const previewEl = document.getElementById('mix-preview-text');
+            const addBtn = document.getElementById('add-mix-btn');
+
+            // Limiter à 3 fruits max
+            checkboxes.forEach(cb => {
+                const lbl = cb.closest('label');
+                if (cb.checked) {
+                    lbl.classList.add('border-gray-900', 'bg-brand-yellow/30');
+                    lbl.classList.remove('border-gray-300', 'bg-white');
+                } else {
+                    lbl.classList.remove('border-gray-900', 'bg-brand-yellow/30');
+                    lbl.classList.add('border-gray-300', 'bg-white');
+                }
+                cb.disabled = !cb.checked && checked.length >= 3;
+            });
+
+            if (checked.length < 2) {
+                previewEl.textContent = "Choisissez au moins 2 fruits";
+                previewEl.classList.add('text-red-600');
+                addBtn.disabled = true;
+                addBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                previewEl.textContent = checked.map(c => c.value).join(' + ');
+                previewEl.classList.remove('text-red-600');
+                addBtn.disabled = false;
+                addBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function addCustomMixToCart() {
+            const checked = Array.from(document.querySelectorAll('input[name="mix_fruit"]:checked')).map(cb => cb.value);
+            if (checked.length < 2) return;
+
+            const mixLabel = checked.join(' + ');
+            const mixId = `jus-melange-${mixLabel}`;
+
+            const existing = cart.find(c => c.id === mixId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: mixId,
+                    name: "Cocktail / Mélange au choix",
+                    details: `Mélange frais : ${mixLabel}`,
+                    price: 1500,
+                    qty: 1,
+                    emoji: "🍹"
+                });
+            }
+
+            updateCartUI();
+            closeMixModal();
+            showToast(`🍹 Cocktail (${mixLabel}) ajouté au panier !`);
+        }
+
+        // Ajouter un article à la carte au panier
+        function addItemToCart(itemId) {
+            const item = MENU_ITEMS.find(i => i.id === itemId);
+            if (!item) return;
+
+            const existing = cart.find(c => c.id === item.id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                const emojiMap = {
+                    snacks: '🍟',
+                    jus: '🍹',
+                    boissons: '🥤',
+                    fruits: '🍎'
+                };
+                const detailMap = {
+                    snacks: 'Snack gourmand',
+                    jus: 'Jus 100% naturel',
+                    boissons: 'Boisson fraîche',
+                    fruits: 'Vendu au kilogramme (1 kg)'
+                };
+
+                cart.push({
+                    id: item.id,
+                    name: item.name,
+                    details: detailMap[item.category] || 'Article Good Food',
+                    price: item.price,
+                    qty: 1,
+                    unit: item.unit || null,
+                    emoji: emojiMap[item.category] || '✨'
+                });
+            }
+
+            updateCartUI();
+            showToast(`${item.name} ajouté au panier !`);
+        }
+
+        // Modifier quantité
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Supprimer un article
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // Mettre à jour l'affichage du panier
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalQty;
+            totalEl.textContent = formatPrice(totalPrice);
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <span class="text-6xl mb-3">🧺</span>
+                        <h4 class="font-display font-bold text-xl text-gray-800">Votre panier est vide</h4>
+                        <p class="text-gray-500 text-sm font-semibold mt-1 max-w-xs">
+                            Ajoutez un Grand Snack Box (3 000 FCFA) ou choisissez vos snacks, jus naturels et fruits au kilo !
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => {
+                const qtyDisplay = item.unit === 'kg' ? `${item.qty} kg` : item.qty;
+                return `
+                    <div class="bg-white border-2 border-gray-900 rounded-2xl p-3.5 shadow-cartoon-sm flex items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <span class="text-2xl bg-amber-100 p-2 rounded-xl border border-gray-900">${item.emoji}</span>
+                            <div>
+                                <h5 class="font-display font-bold text-base text-gray-900 leading-tight">${item.name}</h5>
+                                <p class="text-xs text-gray-500 font-semibold mt-0.5">${item.details}</p>
+                                <span class="inline-block font-extrabold text-sm text-brand-green mt-1">${formatPrice(item.price * item.qty)}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-end gap-2">
+                            <button onclick="removeItem(${idx})" class="text-xs text-red-500 hover:underline font-bold cursor-pointer">Retirer</button>
+                            <div class="flex items-center border-2 border-gray-900 rounded-xl overflow-hidden bg-gray-50">
+                                <button onclick="changeQty(${idx}, -1)" class="px-2.5 py-1 font-bold hover:bg-gray-200 cursor-pointer">-</button>
+                                <span class="px-2.5 py-1 font-extrabold text-sm whitespace-nowrap">${qtyDisplay}</span>
+                                <button onclick="changeQty(${idx}, 1)" class="px-2.5 py-1 font-bold hover:bg-gray-200 cursor-pointer">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Ouvrir / Fermer le panier
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+
+            if (open) {
+                updatePaymentInstructions();
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // Afficher les instructions exactes selon le mode de paiement sélectionné
+        function updatePaymentInstructions() {
+            const box = document.getElementById('payment-instructions-box');
+            if (!box) return;
+
+            const paymentMode = document.querySelector('input[name="payment_mode"]:checked')?.value || 'Wave';
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const amountText = totalPrice > 0 ? `<strong class="text-gray-900">${formatPrice(totalPrice)}</strong>` : 'le montant total';
+
+            if (paymentMode === 'Wave') {
+                box.className = 'mt-2.5 p-3 rounded-xl border-2 border-sky-500 bg-sky-50 text-xs font-bold text-gray-800 leading-relaxed';
+                box.innerHTML = `
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-sky-900 font-extrabold">🐧 Paiement Wave</span>
+                        <span class="bg-sky-200 text-sky-900 px-2 py-0.5 rounded-full text-[11px]">Sans frais</span>
+                    </div>
+                    <p>Envoyez ${amountText} au numéro marchand <strong class="text-gray-900">+221 77 000 00 00</strong> (Good Food), puis validez votre commande.</p>
+                `;
+            } else if (paymentMode === 'Orange Money') {
+                box.className = 'mt-2.5 p-3 rounded-xl border-2 border-orange-500 bg-orange-50 text-xs font-bold text-gray-800 leading-relaxed';
+                box.innerHTML = `
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-orange-900 font-extrabold">🟠 Paiement Orange Money</span>
+                        <span class="bg-orange-200 text-orange-900 px-2 py-0.5 rounded-full text-[11px]">#144#</span>
+                    </div>
+                    <p>Transférez ${amountText} vers <strong class="text-gray-900">+221 77 000 00 00</strong> (Good Food) et cliquez sur <em>Valider ma commande</em>.</p>
+                `;
+            } else {
+                box.className = 'mt-2.5 p-3 rounded-xl border-2 border-brand-green bg-green-50 text-xs font-bold text-gray-800 leading-relaxed';
+                box.innerHTML = `
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-green-900 font-extrabold">💵 Paiement en Espèces</span>
+                        <span class="bg-green-200 text-green-900 px-2 py-0.5 rounded-full text-[11px]">Cash</span>
+                    </div>
+                    <p>Préparez ${amountText} en espèces pour régler directement lors du retrait ou à la livraison.</p>
+                `;
+            }
+        }
+
+        // Menu mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Validation de la commande
+        function checkoutOrder() {
+            if (cart.length === 0) return;
+
+            const mode = document.querySelector('input[name="delivery_mode"]:checked').value;
+            const paymentMode = document.querySelector('input[name="payment_mode"]:checked').value;
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const orderNumber = Math.floor(1000 + Math.random() * 9000);
+
+            let paymentNote = '';
+            if (paymentMode === 'Wave') {
+                paymentNote = `Transfert Wave à effectuer vers <strong>+221 77 000 00 00</strong> (${formatPrice(totalPrice)}).`;
+            } else if (paymentMode === 'Orange Money') {
+                paymentNote = `Transfert Orange Money à effectuer vers <strong>+221 77 000 00 00</strong> (${formatPrice(totalPrice)}).`;
+            } else {
+                paymentNote = `Paiement en espèces (${formatPrice(totalPrice)}) à régler à la remise de la commande.`;
+            }
+
+            const summaryEl = document.getElementById('order-summary-modal');
+            summaryEl.innerHTML = `
+                <div class="flex justify-between"><span>N° de commande :</span> <span class="text-brand-purple">#GF-${orderNumber}</span></div>
+                <div class="flex justify-between"><span>Mode :</span> <span>${mode}</span></div>
+                <div class="flex justify-between"><span>Paiement :</span> <span class="text-gray-900 font-extrabold">${paymentMode}</span></div>
+                <div class="flex justify-between"><span>Articles :</span> <span>${cart.reduce((s, i) => s + i.qty, 0)} article(s)</span></div>
+                <div class="flex justify-between text-base pt-1 border-t border-amber-300"><span>Total à régler :</span> <span class="text-brand-green font-extrabold">${formatPrice(totalPrice)}</span></div>
+                <p class="text-xs text-gray-700 bg-white p-2.5 rounded-xl border border-amber-300 mt-2">${paymentNote}</p>
+            `;
+
+            // Vider le panier et fermer le tiroir
+            cart = [];
+            updateCartUI();
+            toggleCart(false);
+
+            // Afficher la modale de confirmation
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Initialisation au chargement
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenus();
+            updateBoxPreview();
+            updateCartUI();
+            updatePaymentInstructions();
+        });
+    </script>
+</body>
+</html>
